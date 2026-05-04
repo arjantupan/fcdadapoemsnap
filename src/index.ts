@@ -92,11 +92,9 @@ function writePage(chain: Chain, base: string) {
   const step = chain.sentences.length + 1;
   const isFirst = step === 1;
   const promptLabel = isFirst
-    ? `Your word: "${chain.promptWord}"`
-    : `Continue with: "${chain.promptWord}"`;
-  const subtext = isFirst
-    ? "Write one sentence using this word."
-    : `Sentence ${step} of 9 — use this word somewhere in your sentence.`;
+    ? `Write one sentence for a collaborative poem. Be inspired by the word: "${chain.promptWord}"`
+    : `Write one sentence for a collaborative poem. The last word of the previous sentence is: "${chain.promptWord}"`;
+  const subtext = `Line ${step} of 9`;
 
   return {
     version: "2.0" as const,
@@ -115,7 +113,7 @@ function writePage(chain: Chain, base: string) {
         },
         prompt: {
           type: "text" as const,
-          props: { content: promptLabel, weight: "bold" as const },
+          props: { content: promptLabel },
         },
         subtext: {
           type: "text" as const,
